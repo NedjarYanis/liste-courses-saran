@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liste de Courses Saran — Prix Mini &amp; Quantité Max</title>
+  <title>Liste de Courses &amp; 6 Recettes Saran — Prix Mini &amp; Quantité Max</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -21,7 +21,8 @@
           <h1>Liste de Courses Saran</h1>
           <p class="hero-subtitle">
             Prix mini &amp; quantité max répartis entre <strong>Urban Food</strong>,
-            <strong>Ô Market Frais</strong> et <strong>Carrefour</strong>.
+            <strong>Ô Market Frais</strong> et <strong>Carrefour</strong>, avec tes
+            <strong>6 recettes du réveillon</strong> intégrées (sans cocktails).
             Coche tes articles et ajuste les prix en direct en rayon.
           </p>
         </div>
@@ -35,8 +36,8 @@
       <section class="summary-grid" aria-label="Totaux par magasin">
         <div class="stat-card stat-total">
           <span class="stat-label">Total estimé du panier</span>
-          <strong class="stat-value" id="total-all">98,31 €</strong>
-          <span class="stat-sub" id="checked-summary">0 / 34 cochés • 0,00 € dans le caddie</span>
+          <strong class="stat-value" id="total-all">139,16 €</strong>
+          <span class="stat-sub" id="checked-summary">0 / 56 cochés • 0,00 € dans le caddie</span>
           <div class="progress-track" aria-hidden="true">
             <div class="progress-fill" id="progress-fill"></div>
           </div>
@@ -50,80 +51,93 @@
 
         <button class="stat-card stat-store stat-omarket" type="button" data-quick-store="omarket">
           <span class="stat-label"><span class="dot dot-omarket"></span> Ô Market Frais</span>
-          <strong class="stat-value" id="total-omarket">8,97 €</strong>
-          <span class="stat-sub" id="count-omarket">3 articles • Boucherie &amp; F&amp;L</span>
+          <strong class="stat-value" id="total-omarket">13,96 €</strong>
+          <span class="stat-sub" id="count-omarket">4 articles • Boucherie &amp; F&amp;L</span>
         </button>
 
         <button class="stat-card stat-store stat-carrefour" type="button" data-quick-store="carrefour">
           <span class="stat-label"><span class="dot dot-carrefour"></span> Carrefour</span>
-          <strong class="stat-value" id="total-carrefour">58,84 €</strong>
-          <span class="stat-sub" id="count-carrefour">26 articles • Prix vérifiés</span>
+          <strong class="stat-value" id="total-carrefour">94,70 €</strong>
+          <span class="stat-sub" id="count-carrefour">47 articles • Prix vérifiés &amp; est.</span>
         </button>
       </section>
     </div>
   </header>
 
   <main class="container main-content">
-    <section class="controls" aria-label="Filtres et recherche">
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">🔎</span>
-        <input
-          id="search-input"
-          type="search"
-          placeholder="Rechercher un produit (ex: tenders, doritos, mascarpone...)"
-          autocomplete="off"
-        />
+    <nav class="view-tabs" aria-label="Navigation principale">
+      <button class="view-tab active" type="button" data-view="courses" id="tab-courses">
+        <span>🛒 Ma Liste de Courses</span>
+        <span class="tab-count" id="tab-courses-count">56</span>
+      </button>
+      <button class="view-tab" type="button" data-view="recettes" id="tab-recettes">
+        <span>👨‍🍳 Mes 6 Recettes</span>
+        <span class="tab-count">6</span>
+      </button>
+    </nav>
+
+    <div id="view-courses">
+      <div id="recipe-filter-banner" class="recipe-filter-banner" hidden>
+        <div class="recipe-filter-banner-text">
+          <span>Filtre recette actif :</span>
+          <strong id="recipe-filter-name"></strong>
+        </div>
+        <button id="btn-clear-recipe" class="btn btn-secondary btn-sm" type="button">Tout afficher</button>
       </div>
 
-      <div class="filter-row">
-        <div class="pill-group" role="group" aria-label="Filtrer par magasin">
-          <button class="pill active" type="button" data-store="all">Tous (34)</button>
-          <button class="pill pill-urbanfood" type="button" data-store="urbanfood">Urban Food</button>
-          <button class="pill pill-omarket" type="button" data-store="omarket">Ô Market Frais</button>
-          <button class="pill pill-carrefour" type="button" data-store="carrefour">Carrefour</button>
+      <section class="controls" aria-label="Filtres et recherche">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔎</span>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Rechercher un produit (ex: tenders, pesto, fromage frais, chocolat...)"
+            autocomplete="off"
+          />
         </div>
 
-        <div class="pill-group" role="group" aria-label="Filtrer par rayon">
-          <button class="pill active" type="button" data-cat="all">Tous rayons</button>
-          <button class="pill" type="button" data-cat="viandes">🥩 Viandes</button>
-          <button class="pill" type="button" data-cat="frais">🥖 Frais &amp; Pain</button>
-          <button class="pill" type="button" data-cat="apero">🥤 Boissons &amp; Apéro</button>
-          <button class="pill" type="button" data-cat="gateau">🍫 Gâteau Kinder</button>
-        </div>
-      </div>
+        <div class="filter-row">
+          <div class="pill-group" role="group" aria-label="Filtrer par magasin">
+            <button class="pill active" type="button" data-store="all">Tous (56)</button>
+            <button class="pill pill-urbanfood" type="button" data-store="urbanfood">Urban Food</button>
+            <button class="pill pill-omarket" type="button" data-store="omarket">Ô Market Frais</button>
+            <button class="pill pill-carrefour" type="button" data-store="carrefour">Carrefour</button>
+          </div>
 
-      <div class="toggle-row">
-        <label class="toggle-check">
-          <input type="checkbox" id="hide-checked" />
-          <span>Masquer les articles déjà cochés</span>
-        </label>
-        <span class="results-count" id="results-count">34 articles affichés</span>
+          <div class="pill-group" role="group" aria-label="Filtrer par rayon">
+            <button class="pill active" type="button" data-cat="all">Tous rayons</button>
+            <button class="pill" type="button" data-cat="viandes">🥩 Viandes</button>
+            <button class="pill" type="button" data-cat="frais">🥖 Frais &amp; Pain</button>
+            <button class="pill" type="button" data-cat="apero">🥤 Boissons &amp; Apéro</button>
+            <button class="pill" type="button" data-cat="gateau">🍫 Gâteau Kinder</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle-check">
+            <input type="checkbox" id="hide-checked" />
+            <span>Masquer les articles déjà cochés</span>
+          </label>
+          <span class="results-count" id="results-count">56 articles affichés</span>
+        </div>
+      </section>
+
+      <section id="items-container" aria-live="polite"></section>
+    </div>
+
+    <section id="view-recettes" class="recipes-view" hidden aria-label="Mes 6 recettes">
+      <div class="recipes-intro-bar">
+        <div>
+          <h2>👨‍🍳 Mes 6 Recettes du Réveillon</h2>
+          <p>
+            Clique sur un ingrédient pour le cocher directement dans ta liste de courses,
+            ou filtre ton panier pour voir les photos exactes des produits à acheter.
+          </p>
+        </div>
+        <span class="recipes-meta-pill" id="recipes-ready-summary">0 / 6 prêtes</span>
       </div>
+      <div id="recipes-container" class="recipes-grid"></div>
     </section>
-
-    <section id="items-container" aria-live="polite"></section>
-
-    <details class="recipe-panel">
-      <summary>
-        <span>🍫 Recette / Check-list Gâteau Kinder Country</span>
-        <span class="recipe-price" id="total-gateau">16,82 €</span>
-      </summary>
-      <div class="recipe-body">
-        <p class="recipe-intro">
-          Tous les ingrédients sont prévus chez <strong>Carrefour</strong> en MDD (SIMPL / Carrefour Classic’)
-          pour le prix le plus bas avec du rab réutilisable :
-        </p>
-        <ul class="recipe-list">
-          <li>🧈 <strong>100 g de beurre</strong> — Beurre doux Carrefour Classic' 250 g (150 g de rab)</li>
-          <li>🧈 <strong>300 g de petits beurre</strong> — Petit Beurre SIMPL 400 g (2×200 g)</li>
-          <li>🍦 <strong>300 g de mascarpone</strong> — 2× Mascarpone Carrefour Classic' 250 g (500 g au total)</li>
-          <li>🍦 <strong>500 ml de crème 30 %</strong> — Crème entière fluide SIMPL 600 ml (3×20 cl)</li>
-          <li>🍦 <strong>2 c.à.s de sucre glace</strong> — Sucre glace Carrefour Classic' 500 g</li>
-          <li>🍫 <strong>5 Kinder Country</strong> — Lot de 9 barres (211,5 g, 4 barres bonus)</li>
-          <li>🥣 <strong>50 g de céréales soufflées</strong> — Blé soufflé caramélisé Carrefour Bio 375 g (ou Smacks 400 g)</li>
-        </ul>
-      </div>
-    </details>
 
     <section class="stores-info" aria-label="Infos pratiques des 3 magasins à Saran">
       <h2>Infos pratiques des 3 magasins à Saran</h2>
@@ -161,8 +175,8 @@
   <footer class="footer">
     <div class="container">
       <p>
-        Relevé du <strong>29 décembre 2026</strong> • Les prix Carrefour proviennent de tickets réels Open Prices 2026,
-        <code>carrefour.fr</code> et du catalogue de fin d'année. Les prix d'Ô Market Frais proviennent de
+        Relevé mis à jour le <strong>31 décembre 2026</strong> • Les prix Carrefour proviennent de tickets réels Open Prices 2026,
+        <code>carrefour.fr</code> et du catalogue de fin d'année (estimations indicatives sur les 21 ajouts recettes). Les prix d'Ô Market Frais proviennent de
         <code>laboucheriedesaran.fr</code> et <code>@omarketfrais</code>. Les prix Urban Food sont des
         estimations grossiste modifiables directement dans la page (sauvegarde automatique sur ton appareil).
       </p>
